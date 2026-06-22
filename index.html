@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Glow Up Challenge 🌸</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-pink: #ffb7c5;
+            --dark-pink: #ff85a2;
+            --light-pink: #fff0f3;
+            --text-gray: #4a4a4a;
+            --white: #ffffff;
+            --stamp-bg: #fffcf5;
+            --gold: #d4af37;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-pink);
+            color: var(--text-gray);
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffb7c5 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: all 0.5s ease;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .splash-logo {
+            font-size: 60px;
+            animation: heartBeat 1.5s infinite;
+        }
+
+        .splash-title {
+            color: var(--dark-pink);
+            font-size: 26px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .splash-subtitle {
+            color: #555;
+            font-size: 15px;
+            margin-top: 10px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            max-width: 320px;
+        }
+
+        .enter-btn {
+            background: var(--white);
+            color: var(--dark-pink);
+            border: 2px solid var(--dark-pink);
+            padding: 12px 40px;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 133, 162, 0.2);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--white);
+            border-radius: 30px;
+            padding: 25px 20px;
+            margin: 15px;
+            box-shadow: 0 10px 25px rgba(255, 133, 162, 0.15);
+            display: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: var(--dark-pink);
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .korean-quote-box {
+            background: #fff0f3;
+            border-left: 4px solid var(--dark-pink);
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 0 15px 15px 0;
+            text-align: left;
+        }
+
+        .korean-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--dark-pink);
+            line-height: 1.5;
+        }
+
+        .countdown-box {
+            background: linear-gradient(135deg, var(--light-pink), #ffe3e8);
+            border-radius: 15px;
+            padding: 10px;
+            margin-top: 10px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--dark-pink);
+        }
+
+        .section-title {
+            font-size: 16px;
+            color: var(--text-gray);
+            margin: 20px 0 10px 0;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            background: #fff8f9;
+            padding: 15px;
+            border-radius: 18px;
+            border: 1px solid #ffe3e8;
+        }
+
+        .input-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            text-align: left;
+        }
+
+        .input-field label {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .input-field input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--primary-pink);
+            border-radius: 10px;
+            outline: none;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .water-card {
+            background: #eef8ff;
+            border: 1px solid #cde7ff;
+            border-radius: 18px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .water-btn {
+            background: #54b2ff;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .todo-card {
+            background: var(--white);
+            border: 1px solid #ffe3e8;
+            border-radius: 18px;
+            padding: 12px;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #fff0f3;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .todo-item:last-child {
+            border-bottom: none;
+        }
+
+        .todo-item input[type="checkbox"] {
+            display: none;
+        }
+
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary-pink);
+            border-radius: 50%;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .custom-checkbox::after {
+            content: "✓";
+            color: var(--white);
+            font-size: 11px;
+            display: none;
+        }
+
+        .todo-text {
+            font-size: 14px;
+        }
+
+        .todo-item input[type="checkbox"]:checked + .custom-checkbox {
+            background-color: var(--dark-pink);
+            border-color: var(--dark-pink);
+        }
+
+        .todo-item input[type="checkbox"]:checked + .custom-checkbox::after {
+            display: block;
+        }
+
+        .todo-item input[type="checkbox"]:checked ~ .todo-text {
+            text-decoration: line-through;
+            color: #bbb;
+        }
+
+        .video-card {
+            background: var(--white);
+            border: 1px solid #ffe3e8;
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .stamp-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            background: #fff9fa;
+            padding: 18px;
+            border-radius: 20px;
+            border: 1px solid #ffe3e8;
+        }
+
+        .stamp-slot {
+            aspect-ratio: 0.82;
+            background: #f5f5f5;
+            border-radius: 4px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 6px rgba(0,0,0,0.05);
+        }
+
+        .stamp-slot.active {
+            background: var(--stamp-bg);
+            border: 2px solid #dfcfb7;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            padding: 4px;
+            background-image: 
+                radial-gradient(circle at 0 50%, transparent 4px, var(--stamp-bg) 4px),
+                radial-gradient(circle at 100% 50%, transparent 4px, var(--stamp-bg) 4px),
+                radial-gradient(circle at 50% 0%, transparent 4px, var(--stamp-bg) 4px),
+                radial-gradient(circle at 50% 100%, transparent 4px, var(--stamp-bg) 4px);
+            background-position: left center, right center, center top, center bottom;
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+        }
+
+        .stamp-inner {
+            display: none;
+            width: 100%;
+            height: 100%;
+            border: 1px double #d4af37;
+            border-radius: 2px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .stamp-slot.active .stamp-inner {
+            display: flex;
+        }
+
+        .postmark {
+            width: 32px;
+            height: 32px;
+            border: 2px dashed rgba(255, 50, 100, 0.75);
+            border-radius: 50%;
+            color: rgba(255, 50, 100, 0.8);
+            font-size: 11px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: rotate(-15deg);
+            margin-bottom: 2px;
+        }
+
+        .stamp-number {
+            font-size: 9px;
+            font-weight: 600;
+            color: #b59463;
+            letter-spacing: 0.5px;
+        }
+
+        .stamp-slot:not(.active)::before {
+            content: attr(data-num);
+            font-size: 15px;
+            color: #ccc;
+            font-weight: 300;
+        }
+
+        #vote-animation-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .anim-card {
+            width: 160px;
+            aspect-ratio: 0.82;
+            background: var(--stamp-bg);
+            border: 4px solid #dfcfb7;
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: scale(0);
+            background-image: 
+                radial-gradient(circle at 0 50%, transparent 6px, var(--stamp-bg) 6px),
+                radial-gradient(circle at 100% 50%, transparent 6px, var(--stamp-bg) 6px),
+                radial-gradient(circle at 50% 0%, transparent 6px, var(--stamp-bg) 6px),
+                radial-gradient(circle at 50% 100%, transparent 6px, var(--stamp-bg) 6px);
+            box-shadow: 0 0 30px rgba(255,183,197,0.6);
+        }
+
+        .anim-inner {
+            width: 100%;
+            height: 100%;
+            border: 2px double #d4af37;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .anim-ink-stamp {
+            width: 65px;
+            height: 65px;
+            border: 3px dashed #ff3264;
+            border-radius: 50%;
+            color: #ff3264;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: scale(3) rotate(-45deg);
+            opacity: 0;
+            margin-bottom: 5px;
+        }
+
+        .anim-text {
+            font-size: 14px;
+            font-weight: bold;
+            color: #b59463;
+        }
+
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: none;
+        }
+
+        .start-shoot {
+            animation: cardFlyIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.2) forwards;
+        }
+
+        .stamp-slam {
+            animation: stampSlamEffect 0.3s cubic-bezier(0.6, -0.28, 0.735, 0.045) 0.6s forwards;
+        }
+
+        .sparkle-burst {
+            display: block;
+            animation: flashLight 0.4s ease-out 0.8s forwards;
+        }
+
+        .action-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .stamp-btn {
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-pink));
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 133, 162, 0.4);
+        }
+
+        .history-btn {
+            background: var(--white);
+            color: var(--dark-pink);
+            border: 2px solid var(--dark-pink);
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: var(--white);
+            width: 100%;
+            max-width: 440px;
+            border-radius: 25px;
+            padding: 20px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--light-pink);
+            padding-bottom: 10px;
+        }
+
+        .close-btn {
+            font-size: 24px;
+            color: #aaa;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .history-table th, .history-table td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #fff0f3;
+            font-size: 13px;
+        }
+
+        .history-table th {
+            background-color: var(--light-pink);
+            color: var(--dark-pink);
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes cardFlyIn {
+            0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+            100% { transform: scale(1.4) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes stampSlamEffect {
+            0% { transform: scale(4) rotate(-35deg); opacity: 0; }
+            85% { transform: scale(0.9) rotate(-12deg); opacity: 0.9; }
+            100% { transform: scale(1) rotate(-15deg); opacity: 1; }
+        }
+
+        @keyframes flashLight {
+            0% { box-shadow: 0 0 0px rgba(255,255,255,0); background: rgba(255,255,255,0); }
+            50% { box-shadow: 0 0 50px 30px rgba(255,255,255,1); background: rgba(255,255,255,0.8); }
+            100% { box-shadow: 0 0 0px rgba(255,255,255,0); background: rgba(255,255,255,0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🎬 VOTE STAGE ANIMATION OVERLAY -->
+    <div id="vote-animation-overlay">
+        <h2 style="color: #fff; font-size: 22px; margin-bottom: 30px; letter-spacing: 2px; text-shadow: 0 0 10px var(--dark-pink);">NEWYA DEBUT STAGE</h2>
+        <div class="anim-card" id="animCard">
+            <div class="anim-inner">
+                <div class="sparkles" id="animSparkles"></div>
+                <div class="anim-ink-stamp" id="animStamp">PASS</div>
+                <div class="anim-text" id="animDayText">DAY 1</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UI หน้าแรกต้อนรับก่อนเข้าเว็บบราวเซอร์ -->
+    <div id="splash-screen">
+        <div class="splash-logo">👑✨</div>
+        <div class="splash-title">뉴야 데뷔하자!</div>
+        <div class="splash-subtitle">
+            꼭 해내자. 넌 할 수 있어.<br>
+            꿈을 현실로 만드는 거야.<br>
+            시간은 되돌릴 수 없으니까, <strong>Now or never!</strong>
+        </div>
+        <button class="enter-btn" onclick="enterApp()">รับพลังแล้วไปลุยร่างทองกัน! 💖</button>
+    </div>
+
+    <!-- หน้าหลักแอปพลิเคชัน -->
+    <div class="container" id="main-app">
+        <div class="header">
+            <h1>🌸 MY GLOW UP PLAN 🌸</h1>
+            
+            <div class="korean-quote-box">
+                <div class="korean-text">
+                    <strong>뉴야 데뷔하자!</strong> 꼭 해내자. 넌 할 수 있어. 꿈을 현실로 만드는 거야. 시간은 되돌릴 수 없으니까, Now or never!
+                </div>
+            </div>
+
+            <div class="countdown-box" id="countdownTimer">⏳ กำลังคำนวณเวลาล็อกหุ่น...</div>
+        </div>
+
+        <!-- Weight & Fat Tracker -->
+        <h3 class="section-title">📊 น้ำหนัก & กิโลไขมันวันนี้</h3>
+        <div class="input-group">
+            <div class="input-field">
+                <label>น้ำหนักปัจจุบัน (kg)</label>
+                <input type="number" id="todayWeight" step="0.1" placeholder="เช่น 69.0">
+            </div>
+            <div class="input-field">
+                <label>กิโลไขมัน (Fat kg)</label>
+                <input type="number" id="todayFat" step="0.1" placeholder="เช่น 22.5">
+            </div>
+        </div>
+
+        <!-- Water Tracker -->
+        <h3 class="section-title">💧 บันทึกการดื่มน้ำวันนี้</h3>
+        <div class="water-card">
+            <span id="waterDisplay" style="font-size: 14px; font-weight: 500;">คุณดื่มน้ำไปแล้ว: 0 แก้ว (เป้าหมาย 8 แก้ว)</span>
+            <button class="water-btn" onclick="addWater()">+</button>
+        </div>
+
+        <!-- Todo List -->
+        <h3 class="section-title">✨ เช็กลิสต์ภารกิจประจำวัน</h3>
+        <div class="todo-card">
+            <label class="todo-item"><input type="checkbox" id="task1"><div class="custom-checkbox"></div><div class="todo-text">🕒 คุมเวลา IF (10:00 - 18:00 น.)</div></label>
+            <label class="todo-item"><input type="checkbox" id="task2"><div class="custom-checkbox"></div><div class="todo-text">🍗 โปรตีนถึง (อกไก่ / เวย์ Isolate)</div></label>
+            <label class="todo-item"><input type="checkbox" id="task3"><div class="custom-checkbox"></div><div class="todo-text">❌ ไม่กินผัก แต่ตัดแป้งและน้ำตาลเป็นศูนย์</div></label>
+            <label class="todo-item"><input type="checkbox" id="task4"><div class="custom-checkbox"></div><div class="todo-text">💃 เต้น K-Pop จากเพลย์ลิสต์ครบ 45 นาที</div></label>
+        </div>
+
+        <!-- Video Playlist -->
+        <h3 class="section-title">🔥 เพลย์ลิสต์แดนซ์ส่วนตัวของคุณ</h3>
+        <div class="video-card">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/videoseries?list=PL0E-V5R7JmyhBa039fjUAo5mI0tOBAcmx" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <!-- บอร์ดสะสมแสตมป์ไปรษณีย์คุณหนู -->
+        <h3 class="section-title">📮 บอร์ดสแตมป์ไปรษณีย์โบราณ (Postage Board)</h3>
+        <div class="stamp-board" id="stampBoard"></div>
+
+        <!-- Buttons -->
+        <div class="action-btns">
+            <button class="stamp-btn" onclick="stampToday()">💖 บันทึกและสแตมป์วินเทจวันนี้! 💖</button>
+            <button class="history-btn" onclick="toggleModal(true)">🔍 ดูประวัติย้อนหลังทั้งหมด</button>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div class="modal" id="historyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="color: var(--dark-pink);">📅 ประวัติสถิติร่างทอง</h3>
+                <button class="close-btn" onclick="toggleModal(false)">&times;</button>
+            </div>
+            <div id="historyList"></div>
+        </div>
+    </div>
+
+    <script>
+        const tasks = ['task1', 'task2', 'task3', 'task4'];
+        let waterCount = 0;
+
+        window.onload = function() {
+            tasks.forEach(taskId => {
+                if (localStorage.getItem(taskId) === 'true') document.getElementById(taskId).checked = true;
+                document.getElementById(taskId).addEventListener('change', function() { localStorage.setItem(taskId, this.checked); });
+            });
+            waterCount = parseInt(localStorage.getItem('todayWater') || '0');
+            updateWaterDisplay();
+            renderStampBoard();
+            renderHistoryTable();
+            startCountdown();
+        };
+
+        function enterApp() {
+            document.getElementById('splash-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('splash-screen').style.display = 'none';
+                document.getElementById('main-app').style.display = 'block';
+            }, 500);
+        }
+
+        function addWater() {
+            waterCount++;
+            localStorage.setItem('todayWater', waterCount);
+            updateWaterDisplay();
+        }
+
+        function updateWaterDisplay() {
+            document.getElementById('waterDisplay').innerText = `คุณดื่มน้ำไปแล้ว: ${waterCount} แก้ว (เป้าหมาย 8 แก้ว) ${waterCount >= 8 ? '✅' : '💧'}`;
+        }
+
+        function startCountdown() {
+            const targetDate = new Date("August 1, 2026 00:00:00").getTime();
+            setInterval(() => {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+                if (distance < 0) {
+                    document.getElementById("countdownTimer").innerText = "🎉 ถึงวันนัดร่างทองแล้วค่ะซิส!";
+                    return;
+                }
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("countdownTimer").innerText = `⏳ เหลือเวลาแปลงร่างอีก: ${days} วัน ${hours} ชั่วโมง`;
+            }, 1000);
+        }
+
+        function renderStampBoard() {
+            const board = document.getElementById('stampBoard');
+            board.innerHTML = '';
+            const totalStamps = parseInt(localStorage.getItem('completedDaysCount') || '0');
+
+            for (let i = 1; i <= 40; i++) {
+                const slot = document.createElement('div');
+                slot.className = 'stamp-slot' + (i <= totalStamps ? ' active' : '');
+                slot.setAttribute('data-num', i);
+                
+                const inner = document.createElement('div');
+                inner.className = 'stamp-inner';
+                
+                const postmark = document.createElement('div');
+                postmark.className = 'postmark';
+                postmark.innerText = 'PASS';
+                
+                const num = document.createElement('span');
+                num.className = 'stamp-number';
+                num.innerText = `DAY ${i}`;
+                
+                inner.appendChild(postmark);
+                inner.appendChild(num);
+                slot.appendChild(inner);
+                board.appendChild(slot);
+            }
+        }
+
+        function triggerDebutAnimation(dayNumber, callback) {
+            const overlay = document.getElementById('vote-animation-overlay');
+            const card = document.getElementById('animCard');
+            const stamp = document.getElementById('animStamp');
+            const sparkles = document.getElementById('animSparkles');
+            const dayText = document.getElementById('animDayText');
+
+            dayText.innerText = `DAY ${dayNumber}`;
+            overlay.style.display = 'flex';
+            card.className = 'anim-card start-shoot';
+            
+            setTimeout(() => {
+                stamp.className = 'anim-ink-stamp stamp-slam';
+            }, 600);
+
+            setTimeout(() => {
+                sparkles.className = 'sparkles sparkle-burst';
+            }, 800);
+
+            setTimeout(() => {
+                overlay.style.opacity = '0';
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                    overlay.style.opacity = '1';
+                    card.className = 'anim-card';
+                    stamp.className = 'anim-ink-stamp';
+                    sparkles.className = 'sparkles';
+                    callback();
+                }, 400);
+            }, 2500);
+        }
+
+        function stampToday() {
+            const allChecked = tasks.every(taskId => document.getElementById(taskId).checked);
+            const weightVal = document.getElementById('todayWeight').value;
+            const fatVal = document.getElementById('todayFat').value;
+
+            if (!allChecked) {
+                alert("ติ๊กเช็กลิสต์ประจำวันให้ครบ 4 ช่องก่อนน้าคนสวย!");
+                return;
+            }
+            if (!weightVal || !fatVal) {
+                alert("กรอกน้ำหนักและไขมันวันนี้ให้ชื่นใจหน่อยเร็วจ้า!");
+                return;
+            }
+
+            let totalStamps = parseInt(localStorage.getItem('completedDaysCount') || '0');
+            if (totalStamps < 40) totalStamps++;
+
+            triggerDebutAnimation(totalStamps, function() {
+                const now = new Date();
+                const dateString = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+                let historyLog = JSON.parse(localStorage.getItem('glowupHistory') || '[]');
+                
+                historyLog.unshift({ date: dateString, weight: weightVal, fat: fatVal });
+                localStorage.setItem('glowupHistory', JSON.stringify(historyLog));
+                localStorage.setItem('completedDaysCount', totalStamps);
+
+                tasks.forEach(taskId => { document.getElementById(taskId).checked = false; localStorage.setItem(taskId, 'false'); });
+                waterCount = 0; localStorage.setItem('todayWater', '0'); updateWaterDisplay();
+                document.getElementById('todayWeight').value = '';
+                document.getElementById('todayFat').value = '';
+
+                renderStampBoard();
+                renderHistoryTable();
+            });
+        }
+
+        function toggleModal(show) { document.getElementById('historyModal').style.display = show ? 'flex' : 'none'; }
+
+        function renderHistoryTable() {
+            const historyLog = JSON.parse(localStorage.getItem('glowupHistory') || '[]');
+            const container = document.getElementById('historyList');
+            if (historyLog.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#999; padding:20px;">ยังไม่มีประวัติ เริ่มเก็บแสตมป์กันเล้ย!</p>';
+                return;
+            }
+            let html = '<table class="history-table"><thead><tr><th>วันที่</th><th>น้ำหนัก (kg)</th><th>ไขมัน (kg)</th></tr></thead><tbody>';
+            historyLog.forEach(item => {
+                html += `<tr><td>${item.date}</td><td style="font-weight:600; color:var(--dark-pink);">${item.weight}</td><td>${item.fat}</td></tr>`;
+            });
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
